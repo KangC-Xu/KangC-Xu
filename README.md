@@ -9,7 +9,7 @@ I build software that turns camera images and 3D scans into measurements. My wor
 
 **[OnePiece](https://github.com/KangC-Xu/OnePiece)** · [Download for Windows](https://github.com/KangC-Xu/OnePiece/releases/tag/v0.2.0) · [Run the Python experiments](https://github.com/KangC-Xu/OnePiece/tree/main/experiments)
 
-![Measuring a step by scanning the surface, skipping the edge and comparing the two levels](assets/industrial-measurement.svg)
+[![Measuring a step by scanning the surface, skipping the edge and comparing the two levels](https://cdn.jsdelivr.net/gh/KangC-Xu/KangC-Xu@86231f3/assets/industrial-measurement.svg)](assets/industrial-measurement.svg)
 
 ## Three experiments you can run
 
@@ -34,13 +34,13 @@ The examples above use synthetic inputs or public teaching datasets. Production 
 
 ## From training to deployment
 
-![Annotate images, train YOLO, export ONNX and refine the center in C++](assets/model-deployment.svg)
+[![Annotate images, train YOLO, export ONNX and refine the center in C++](https://cdn.jsdelivr.net/gh/KangC-Xu/KangC-Xu@86231f3/assets/model-deployment.svg)](assets/model-deployment.svg)
 
 I train and validate YOLO models in Docker, export to ONNX and use OpenCV DNN in C++ for detection. Geometry then refines the location inside the detected region. The public OnePiece [classification example](https://github.com/KangC-Xu/OnePiece/tree/main/plugins/deep_learning) uses ONNX Runtime and a MobileNet-style input.
 
 ## AI-assisted engineering
 
-![Define an expected result, review the change and replay the test](assets/engineering-workflow.svg)
+[![Define an expected result, review the change and replay the test](https://cdn.jsdelivr.net/gh/KangC-Xu/KangC-Xu@86231f3/assets/engineering-workflow.svg)](assets/engineering-workflow.svg)
 
 I use ChatGPT and Codex to explore code, draft tests and review changes. MCP tools, code graphs and Markdown project notes help me keep track of decisions across sessions. I check changes with builds, CTest, replay data and a visual review.
 

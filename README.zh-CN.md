@@ -9,7 +9,7 @@
 
 **[OnePiece 视觉算法工作台](https://github.com/KangC-Xu/OnePiece/blob/main/README.zh-CN.md)** · [下载 Windows 版](https://github.com/KangC-Xu/OnePiece/releases/tag/v0.2.0) · [运行 Python 实验](https://github.com/KangC-Xu/OnePiece/blob/main/experiments/README.zh-CN.md)
 
-![扫描表面，避开边缘，比较上下两个台面的高度](assets/industrial-measurement.zh-CN.svg)
+[![扫描表面，避开边缘，比较上下两个台面的高度](https://cdn.jsdelivr.net/gh/KangC-Xu/KangC-Xu@86231f3/assets/industrial-measurement.zh-CN.svg)](assets/industrial-measurement.zh-CN.svg)
 
 ## 三个可以动手验证的实验
 
@@ -34,13 +34,13 @@
 
 ## 从训练到部署
 
-![标注图像、训练 YOLO、导出 ONNX，再用 C++ 细化定位](assets/model-deployment.zh-CN.svg)
+[![标注图像、训练 YOLO、导出 ONNX，再用 C++ 细化定位](https://cdn.jsdelivr.net/gh/KangC-Xu/KangC-Xu@86231f3/assets/model-deployment.zh-CN.svg)](assets/model-deployment.zh-CN.svg)
 
 我在 Docker 中训练和验证 YOLO 模型，导出 ONNX，通过 C++ 和 OpenCV DNN 运行检测，再用几何算法细化目标位置。OnePiece 公开的[分类示例](https://github.com/KangC-Xu/OnePiece/tree/main/plugins/deep_learning)使用 ONNX Runtime 和 MobileNet 风格的输入。
 
 ## AI 辅助研发
 
-![明确输入与预期结果，人工复核改动，再编译和回放](assets/engineering-workflow.zh-CN.svg)
+[![明确输入与预期结果，人工复核改动，再编译和回放](https://cdn.jsdelivr.net/gh/KangC-Xu/KangC-Xu@86231f3/assets/engineering-workflow.zh-CN.svg)](assets/engineering-workflow.zh-CN.svg)
 
 我用 ChatGPT 和 Codex 理解代码、设计测试、复核改动。MCP 工具、代码知识图谱和 Markdown 项目笔记帮助我追溯跨会话的决定。代码改动通过编译、CTest、数据回放和界面检查来验证。
 
