@@ -2,68 +2,56 @@
 
 [English](README.md) · 简体中文
 
-**算法工程师 · AI 应用与机器视觉 · 苏州**
+**算法工程师 · 机器视觉、三维测量与应用人工智能**<br>
+中国 · 苏州
 
-围绕 AI 视觉与工业测量，开展 YOLO 模型训练、ONNX 推理及 C++ / Qt 应用开发，并将 ChatGPT 和 Codex 融入日常工程开发流程。
+我的工作是把相机图像和三维扫描数据变成可以核对的测量结果。从图像中找出定位标记，到完成传感器标定，再到让操作员看懂一个工件为什么合格，每一步都需要算法和软件配合。
 
-## 技术方向
+**[OnePiece 视觉算法工作台](https://github.com/KangC-Xu/OnePiece/blob/main/README.zh-CN.md)** · [下载 Windows 版](https://github.com/KangC-Xu/OnePiece/releases/tag/v0.2.0) · [运行 Python 实验](https://github.com/KangC-Xu/OnePiece/blob/main/experiments/README.zh-CN.md)
 
-| 方向 | 技术与关注领域 |
-| --- | --- |
-| 工业软件 | C++17、Qt 6、CMake、模块化桌面应用与设备集成 |
-| 机器视觉 | OpenCV、亚像素定位、二维/三维测量与标定 |
-| AI 应用 | YOLO、Docker 训练与验证、ONNX、OpenCV DNN 与 ONNX Runtime |
-| AI 工具与工作流 | ChatGPT、Codex、Ollama、可复用技能与 MCP 工具集成 |
-| 数据分析 | Python、Pandas、NumPy 与数据可视化 |
+![扫描表面，避开边缘，比较上下两个台面的高度](assets/industrial-measurement.zh-CN.svg)
 
-## AI 应用与开发实践
+## 三个可以动手验证的实验
 
-- **视觉模型训练：** 使用 Docker 训练 YOLO 目标检测模型，通过目录挂载管理数据集和实验输出，开展模型训练与验证，并导出 ONNX 模型用于后续推理集成。
-- **推理与软件集成：** 在工业视觉算法中通过 OpenCV DNN 接入 YOLO / ONNX 推理；在个人项目 [OnePiece](https://github.com/KangC-Xu/OnePiece) 中使用 ONNX Runtime 运行 MobileNet 分类示例，配套图像预处理与结果可视化。
-- **AI 辅助工程开发：** 主要使用 ChatGPT 和 Codex 辅助代码理解、功能实现、问题排查及中英文文档维护；探索可复用技能、MCP 工具集成和代码知识图谱，为 AI 提供项目上下文，并通过改动审查、编译、针对性测试和界面检查验证结果。
-- **本地模型探索：** 使用过 Ollama 在本地运行模型，结合在线 AI 工具开展实践。
+**[把阈值调高，哪个图形先消失？](https://github.com/KangC-Xu/OnePiece/blob/main/README.zh-CN.md#试一试)**<br>
+打开 C++ / Qt 工作台，点击黄色的「运行轮廓示例」。逐步提高阈值，圆、横条和圆角矩形会依次消失。自动测试会加载编译后的 DLL 检查四组轮廓数量。另有一个可拖动滑条的 [Qt Quick 边缘检测示例](https://github.com/KangC-Xu/OnePiece/blob/main/examples/qml-canny/README.zh-CN.md)。
 
-## 工程实践
+**[测到的高度差有多少来自台面倾斜？](https://github.com/KangC-Xu/OnePiece/blob/main/experiments/README.zh-CN.md)**<br>
+生成 192,921 个模拟点，拟合基准面，复算 50、80、110 µm 三个台阶高度。另一个[圆心定位实验](https://github.com/KangC-Xu/OnePiece/tree/main/experiments/vision)展示怎样从像素边缘拟合圆心，再换算为毫米坐标。
 
-### 工业视觉与测量软件
+**[训练出的模型比简单基线好多少？](https://github.com/KangC-Xu/OnePiece/tree/main/experiments/models)**<br>
+用四个数据集比较逻辑回归、岭回归和简单基线。先留出测试集，再在每个训练折内做预处理和调参。
 
-负责企业内部工业检测系统的算法与应用软件开发，工作涵盖视觉与测量算法、标定、软件框架、操作界面和设备联调。
+## 工业视觉与测量
 
-- **视觉定位与对齐：** 结合几何图像处理与 YOLO / ONNX 推理开发 Mark 识别，开展亚像素线条提取与定位，将图像、CAD/DXF 和设备坐标关联，用于工件对齐和扫描准备。
-- **尺寸与形貌测量：** 开发二维轮廓和三维点云处理算法，结合稳健的几何拟合，用于厚度、高度、宽度、间隙、有无及表面平面度检测，并将测量结果接入可配置的合格/不合格判定。
-- **系统标定：** 开发相机与运动平台、旋转中心、相机与测量传感器的标定，以及自动化测量中的坐标映射。
-- **软件框架：** 基于 C++17 / Qt 6 开发模块化应用，分离界面、业务流程、算法、设备与数据职责；通过统一算法接口及后台采集、处理流程，将算法接入自动化检测。
-- **界面与设备联调：** 开发标定、配方配置、实时轮廓、三维可视化和结果分析界面；集成相机、测量传感器、运动控制、光源与镜头控制，配套日志和结果导出。
-- **算法库封装：** 将测量与标定算法封装为 C++ DLL，提供 C 接口，使算法库与应用界面、测试程序分离，便于集成和独立验证。
-- **算法验证：** 编写合成图像回归用例，检查亚像素定位、噪声、缺边、背景干扰和无效输入等场景；结合诊断叠加图与 CMake / CTest 检查算法改动。
+我负责视觉与测量算法、系统标定、软件架构、操作界面和设备联调。
 
-**技术栈：** C++17 · Qt 6 Widgets · OpenCV / DNN · Eigen · CMake / CTest · VTK · Qwt
+- **定位与对齐。** 结合 OpenCV、HALCON、目标检测和几何拟合，建立图像特征、CAD 图纸与运动平台之间的坐标关系。
+- **尺寸测量。** 从二维轮廓和三维点云中计算厚度、宽度、高度、间隙和平面度，检查拟合残差和缺失数据。
+- **设备集成。** 将 C++ 算法封装为带 C 接口的动态库，用 Qt 实现相机、运动、光源与传感器标定工具，支持实时轮廓和结果复核。
 
-![工业测量软件通用架构：Qt 操作界面与测量流程协调视觉算法、设备集成和检测数据。](assets/industrial-measurement.zh-CN.svg)
+以上公开实验采用合成数据或公开教学数据集。生产代码与现场检测数据保留在内部。
 
-*以上仅介绍通用工程职责，公司源码、客户信息、内部参数与实现细节不公开。*
+## 从训练到部署
 
-## 个人工程实践
+![标注图像、训练 YOLO、导出 ONNX，再用 C++ 细化定位](assets/model-deployment.zh-CN.svg)
 
-### [OnePiece — 算法插件平台](https://github.com/KangC-Xu/OnePiece)
+我在 Docker 中训练和验证 YOLO 模型，导出 ONNX，通过 C++ 和 OpenCV DNN 运行检测，再用几何算法细化目标位置。OnePiece 公开的[分类示例](https://github.com/KangC-Xu/OnePiece/tree/main/plugins/deep_learning)使用 ONNX Runtime 和 MobileNet 风格的输入。
 
-个人编写的 C++ / Qt 学习项目，用于实践如何把算法组织成可交互的桌面工具。
+## AI 辅助研发
 
-- **插件架构：** Qt 宿主发现 DLL 插件，通过工厂创建算法对象，以统一接口传递输入、参数与结果。
-- **算法示例：** OpenCV 阈值、边缘与轮廓检测；基于高度图的点云采样与统计；使用 ONNX Runtime 运行 MobileNet 推理。
-- **交互流程：** 通过 Qt Widgets 提供参数表单、图像输入、算法执行和结果预览。
+![明确输入与预期结果，人工复核改动，再编译和回放](assets/engineering-workflow.zh-CN.svg)
 
-**技术栈：** C++17 · Qt 6 · OpenCV · ONNX Runtime · CMake  
-**源码：** [GitHub 仓库](https://github.com/KangC-Xu/OnePiece) · MIT 许可证 · 中英文文档。
+我用 ChatGPT 和 Codex 理解代码、设计测试、复核改动。MCP 工具、代码知识图谱和 Markdown 项目笔记帮助我追溯跨会话的决定。代码改动通过编译、CTest、数据回放和界面检查来验证。
 
-其他实验涉及图像增强、几何测量和传感器通信。
+[**一次文件往返测试发现的问题**](https://github.com/KangC-Xu/OnePiece/blob/main/experiments/REVIEW.zh-CN.md) · 点云写成 float32 后，边界上的一列采样点改变了归属。这个小实验记录了怎样发现和解决它。
 
 ## 教育经历
 
-**硕士 · 人工智能**  
+**硕士 · 人工智能**<br>
 英国安格利亚鲁斯金大学（Anglia Ruskin University，ARU）。
 
-**本科 · 电气工程及其自动化**  
+**本科 · 电气工程及其自动化**<br>
 江苏理工学院。
 
 ## 联系方式

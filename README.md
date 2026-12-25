@@ -2,68 +2,56 @@
 
 English · [简体中文](README.zh-CN.md)
 
-**Algorithm Engineer · Applied AI & Machine Vision · Suzhou, China**
+**Algorithm Engineer · Machine Vision, 3D Metrology & Applied AI**<br>
+Suzhou, China
 
-I build AI-powered vision and industrial measurement tools, combining YOLO model training, ONNX inference, and C++ / Qt application development. ChatGPT and Codex are part of my everyday engineering workflow.
+I build software that turns camera images and 3D scans into measurements. My work ranges from finding a mark in an image to calibrating a sensor and showing an operator why a part passed inspection.
 
-## Technical Focus
+**[OnePiece](https://github.com/KangC-Xu/OnePiece)** · [Download for Windows](https://github.com/KangC-Xu/OnePiece/releases/tag/v0.2.0) · [Run the Python experiments](https://github.com/KangC-Xu/OnePiece/tree/main/experiments)
 
-| Area | Technologies and interests |
-| --- | --- |
-| Industrial software | C++17, Qt 6, CMake, modular desktop applications, and device integration |
-| Machine vision | OpenCV, subpixel localization, 2D / 3D measurement, and calibration |
-| Applied AI | YOLO, Docker-based training and validation, ONNX, OpenCV DNN, and ONNX Runtime |
-| AI tools & workflows | ChatGPT, Codex, Ollama, reusable skills, and MCP integrations |
-| Data analysis | Python, pandas, NumPy, and data visualization |
+![Measuring a step by scanning the surface, skipping the edge and comparing the two levels](assets/industrial-measurement.svg)
 
-## AI in Practice
+## Three experiments you can run
 
-- **Vision model training:** Train YOLO object-detection models in Docker, using mounted folders for datasets and experiment outputs. Work with training and validation runs and export models to ONNX for inference integration.
-- **Inference in applications:** Integrate YOLO models through OpenCV DNN for industrial vision. In my personal project [OnePiece](https://github.com/KangC-Xu/OnePiece), use ONNX Runtime for a MobileNet classification example, including preprocessing and result visualization.
-- **AI-assisted engineering:** Primarily use ChatGPT and Codex for code understanding, implementation, debugging, and bilingual documentation. Explore reusable skills, MCP integrations, and codebase knowledge graphs to provide relevant project context, with changes checked through review, builds, focused tests, and visual inspection.
-- **Local model exploration:** Have used Ollama to run models locally, alongside hosted AI tools.
+**[What disappears when you raise the threshold?](https://github.com/KangC-Xu/OnePiece#try-the-experiment)**<br>
+Open the C++ / Qt workbench and click the yellow sample button. The circle, bar and rounded rectangle disappear in turn. A test loads the actual DLLs and checks all four contour counts. There is also a [Qt Quick demo](https://github.com/KangC-Xu/OnePiece/tree/main/examples/qml-canny) for tuning Canny edges.
 
-## Engineering Experience
+**[How much of a height reading comes from tilt?](https://github.com/KangC-Xu/OnePiece/tree/main/experiments/step-height)**<br>
+Generate a synthetic scan with 192,921 points. Fit a reference plane and recover three step heights of 50, 80 and 110 µm. A [companion example](https://github.com/KangC-Xu/OnePiece/tree/main/experiments/vision) fits a circle at subpixel resolution and maps its center to millimeters.
 
-### Industrial Vision & Measurement Software
+**[Does the model beat a simple baseline?](https://github.com/KangC-Xu/OnePiece/tree/main/experiments/models)**<br>
+Compare logistic regression and ridge regression with simple baselines on four datasets. I keep the test split separate and fit preprocessing within each training fold.
 
-I develop algorithms and application software for an internal industrial inspection system. My responsibilities span vision and measurement algorithms, calibration, software architecture, operator interfaces, and hardware integration.
+## Industrial vision and measurement
 
-- **Vision & alignment:** Develop fiducial recognition using geometric methods and YOLO / ONNX inference. Work on subpixel line extraction and localization, connecting image, CAD/DXF, and machine coordinates for workpiece alignment and scan setup.
-- **Dimensional measurement:** Develop 2D profile and 3D point-cloud processing with robust geometric fitting for thickness, height, width, gap, presence/absence, and surface-flatness inspection. Connect measurements to configurable pass/fail decisions.
-- **Calibration:** Develop camera-to-motion-stage, rotation-center, and camera-to-measurement-sensor calibration, with coordinate mapping for automated measurement.
-- **Software architecture:** Develop a modular C++17 / Qt 6 application with separate UI, workflow, algorithm, device, and data responsibilities. Use a central algorithm interface and background acquisition/processing to connect algorithms with automated inspection workflows.
-- **Operator tools & device integration:** Build Qt interfaces for calibration, recipes, live profiles, 3D visualization, and result analysis; integrate cameras, measurement sensors, motion control, lighting, and lens control, with diagnostic logs and result export.
-- **Algorithm packaging:** Package measurement and calibration algorithms as a C++ DLL with C API bindings, separating the algorithm library from application interfaces and test programs.
-- **Algorithm validation:** Develop synthetic-image regression cases for subpixel localization, noise, missing edges, background interference, and invalid inputs. Use diagnostic overlays and CMake / CTest to make algorithm changes easier to check.
+I work on image processing, calibration, measurement algorithms and the software that connects them to equipment.
 
-**Technology:** C++17 · Qt 6 Widgets · OpenCV / DNN · Eigen · CMake / CTest · VTK · Qwt
+- **Locate and align.** Combine OpenCV, HALCON and learned detection with geometric fitting. Map image features to CAD and motion-stage coordinates.
+- **Measure.** Use 2D profiles and 3D point clouds to check thickness, width, height, gaps and flatness. Inspect residuals and flag missing data.
+- **Integrate.** Package C++ algorithms behind C interfaces. Build Qt tools for camera setup, motion, lighting, sensor calibration, live profiles and result review.
 
-![Simplified industrial measurement architecture: a Qt operator interface and measurement workflow coordinate vision algorithms, device integration, and inspection data.](assets/industrial-measurement.svg)
+The examples above use synthetic inputs or public teaching datasets. Production code and inspection data stay private.
 
-*This overview describes general engineering responsibilities. Company source code, customer information, internal parameters, and implementation details remain confidential.*
+## From training to deployment
 
-## Personal Engineering
+![Annotate images, train YOLO, export ONNX and refine the center in C++](assets/model-deployment.svg)
 
-### [OnePiece — Algorithm Plugin Platform](https://github.com/KangC-Xu/OnePiece)
+I train and validate YOLO models in Docker, export to ONNX and use OpenCV DNN in C++ for detection. Geometry then refines the location inside the detected region. The public OnePiece [classification example](https://github.com/KangC-Xu/OnePiece/tree/main/plugins/deep_learning) uses ONNX Runtime and a MobileNet-style input.
 
-A personal C++ / Qt learning project for exploring how algorithms become usable desktop tools.
+## AI-assisted engineering
 
-- **Plugin architecture:** A Qt host discovers DLL plugins, creates algorithm instances through factories, and uses shared interfaces for inputs, parameters, and results.
-- **Algorithm examples:** OpenCV thresholding, edge and contour detection; height-map-based point-cloud sampling and statistics; MobileNet inference with ONNX Runtime.
-- **Interactive workflow:** Parameter forms, image input, algorithm execution, and result previews in a Qt Widgets interface.
+![Define an expected result, review the change and replay the test](assets/engineering-workflow.svg)
 
-**Technology:** C++17 · Qt 6 · OpenCV · ONNX Runtime · CMake  
-**Source:** [GitHub repository](https://github.com/KangC-Xu/OnePiece) · MIT License · English / 简体中文 documentation.
+I use ChatGPT and Codex to explore code, draft tests and review changes. MCP tools, code graphs and Markdown project notes help me keep track of decisions across sessions. I check changes with builds, CTest, replay data and a visual review.
 
-Additional experiments include image enhancement, geometric measurement, and sensor communications.
+[**A small regression with a useful lesson**](https://github.com/KangC-Xu/OnePiece/blob/main/experiments/REVIEW.md) · Saving a point cloud as float32 changed which points fell inside a measurement region. The write-and-read test caught it.
 
 ## Education
 
-**Master's · Artificial Intelligence**  
+**Master's · Artificial Intelligence**<br>
 Anglia Ruskin University (ARU), United Kingdom.
 
-**Bachelor's · Electrical Engineering and Automation**  
+**Bachelor's · Electrical Engineering and Automation**<br>
 Jiangsu University of Technology.
 
 ## Contact
