@@ -25,4 +25,4 @@
 
 </details>
 
-[给我写信](mailto:xukangc.pro@gamil.com)
+[给我写信](mailto:xukangc.pro@gmail.com)
